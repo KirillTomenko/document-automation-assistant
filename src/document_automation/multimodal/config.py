@@ -1,4 +1,5 @@
 """Bounded local-only configuration. Loading settings performs no I/O."""
+
 import os
 from collections.abc import Mapping
 from typing import Literal

@@ -1,4 +1,5 @@
 """Invoice contract. Validation checks supplied evidence, not the original image."""
+
 from datetime import date
 from decimal import Decimal
 from typing import Literal
@@ -8,12 +9,24 @@ from pydantic import Field, model_validator
 from document_automation.contracts import ContractModel, Text
 
 InvoiceField = Literal[
-    "document_type", "supplier_name", "customer_name", "invoice_number",
-    "invoice_date", "due_date", "net_amount", "tax_amount", "total_amount",
-    "currency", "iban",
+    "document_type",
+    "supplier_name",
+    "customer_name",
+    "invoice_number",
+    "invoice_date",
+    "due_date",
+    "net_amount",
+    "tax_amount",
+    "total_amount",
+    "currency",
+    "iban",
 ]
 EvidenceState = Literal[
-    "source_matched", "visual_candidate", "unverified", "missing", "conflict",
+    "source_matched",
+    "visual_candidate",
+    "unverified",
+    "missing",
+    "conflict",
 ]
 
 
@@ -55,7 +68,13 @@ class Evidence(ContractModel):
                 raise ValueError("matched evidence requires a matching source excerpt")
         if self.state == "missing" and any(
             v is not None
-            for v in (self.raw_value, self.source_id, self.page, self.excerpt, self.origin)
+            for v in (
+                self.raw_value,
+                self.source_id,
+                self.page,
+                self.excerpt,
+                self.origin,
+            )
         ):
             raise ValueError("missing evidence cannot contain a source claim")
         return self
@@ -89,8 +108,14 @@ class InvoiceResult(ContractModel):
                 raise ValueError("unresolved evidence requires review")
             if self.diagnostics:
                 raise ValueError("diagnostics require review")
-            required = ("document_type", "supplier_name", "invoice_number",
-                        "invoice_date", "total_amount", "currency")
+            required = (
+                "document_type",
+                "supplier_name",
+                "invoice_number",
+                "invoice_date",
+                "total_amount",
+                "currency",
+            )
             if any(getattr(self.data, field) is None for field in required):
                 raise ValueError("completed invoice requires core fields")
         if self.status in ("received", "processing", "failed") and any(

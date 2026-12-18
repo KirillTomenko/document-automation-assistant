@@ -47,16 +47,24 @@ def test_reject_float():
 
 def test_reject_missing_evidence():
     with pytest.raises(ValidationError):
-        InvoiceResult(status="needs_review", data=InvoiceData(supplier_name="Northlight"))
+        InvoiceResult(
+            status="needs_review", data=InvoiceData(supplier_name="Northlight")
+        )
 
 
 def test_ocr_candidate():
     evidence = Evidence(
-        field="supplier_name", state="visual_candidate", raw_value="Northlight",
-        source_id="page_1", page=1, excerpt="Supplier: Northlight", origin="ocr",
+        field="supplier_name",
+        state="visual_candidate",
+        raw_value="Northlight",
+        source_id="page_1",
+        page=1,
+        excerpt="Supplier: Northlight",
+        origin="ocr",
     )
     result = InvoiceResult(
-        status="needs_review", data=InvoiceData(supplier_name="Northlight"),
+        status="needs_review",
+        data=InvoiceData(supplier_name="Northlight"),
         evidence=(evidence,),
     )
     assert result.status == "needs_review"
@@ -65,14 +73,24 @@ def test_ocr_candidate():
 def test_reject_wrong_excerpt():
     with pytest.raises(ValidationError):
         Evidence(
-            field="supplier_name", state="source_matched", raw_value="Northlight",
-            source_id="page_1", page=1, excerpt="Supplier: Other", origin="pdf_text",
+            field="supplier_name",
+            state="source_matched",
+            raw_value="Northlight",
+            source_id="page_1",
+            page=1,
+            excerpt="Supplier: Other",
+            origin="pdf_text",
         )
 
 
 def test_reject_ocr_as_electronic_text():
     with pytest.raises(ValidationError):
         Evidence(
-            field="supplier_name", state="source_matched", raw_value="Northlight",
-            source_id="page_1", page=1, excerpt="Supplier: Northlight", origin="ocr",
+            field="supplier_name",
+            state="source_matched",
+            raw_value="Northlight",
+            source_id="page_1",
+            page=1,
+            excerpt="Supplier: Northlight",
+            origin="ocr",
         )
