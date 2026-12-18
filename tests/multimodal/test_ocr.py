@@ -63,6 +63,7 @@ def test_process_errors(image, error, code):
 @pytest.mark.parametrize(
     ("output", "code"),
     [("  ", "empty_text"), ("a" * 200_001, "output_too_large")],
+    ids=["empty-text", "oversized-output"],
 )
 def test_invalid_output(image, output, code):
     with (
